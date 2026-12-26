@@ -128,7 +128,7 @@ public class World
             smallestPool = pools[i];
         }
 
-        foreach (var entityId in smallestPool.GetActiveEntityIds())
+        foreach (var entityId in smallestPool.GetActiveEntityIds().ToArray())
         {
             var hasAll = pools.All(pool => pool.Has(entityId));
 
