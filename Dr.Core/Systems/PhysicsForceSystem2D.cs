@@ -14,7 +14,7 @@ public class PhysicsForceSystem2D : ISystem
             ref var rigidBody = ref world.GetComponent<RigidBody2D>(entity);
             ref var forceAccumulator = ref world.GetComponent<ForceAccumulator2D>(entity);
 
-            if (rigidBody.InverseMass != 0f)
+            if (!rigidBody.IsKinematic && rigidBody.InverseMass != 0f)
             {
                 ref var velocity = ref world.GetComponent<Velocity2D>(entity);
 

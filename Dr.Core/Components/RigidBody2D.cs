@@ -25,11 +25,11 @@ public struct RigidBody2D
         IsKinematic = false;
     }
 
-    public RigidBody2D(float mass, float linearDrag, float angularDrag)
+    public RigidBody2D(float mass, float linearDrag, float angularDrag, bool isKinematic = false)
     {
         Mass = mass;
         LinearDrag = linearDrag;
         AngularDrag = angularDrag;
-        IsKinematic = true; 
+        IsKinematic = isKinematic;
     }
 }
