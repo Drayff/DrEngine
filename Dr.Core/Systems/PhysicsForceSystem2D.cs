@@ -23,7 +23,7 @@ public class PhysicsForceSystem2D : ISystem
 
                 velocity.Linear += aLinear * deltaTime;
                 velocity.Linear *= MathF.Max(0, 1 - rigidBody.LinearDrag * deltaTime);
-                velocity.Angular += aAngular * deltaTime * MathF.Max(0,1 - rigidBody.AngularDrag * deltaTime);
+                velocity.Angular += aAngular * deltaTime;
                 velocity.Angular *= MathF.Max(0, 1 - rigidBody.AngularDrag * deltaTime);
             }
 
