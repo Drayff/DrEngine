@@ -76,12 +76,16 @@ public class World
 
     public ref T GetComponent<T>(Entity entity) where T : struct
     {
+        if (!HasComponent<T>(entity))
+            throw new InvalidOperationException(
+                $"Entity {entity.Id} is dead or has no {typeof(T).Name}");
+        
         return ref GetPool<T>().Get(entity.Id);
     }
 
     public bool HasComponent<T>(Entity entity) where T : struct
     {
-        return GetPool<T>().Has(entity.Id);
+        return IsAlive(entity) && GetPool<T>().Has(entity.Id);
     }
 
     public Entity GetEntity(int entityId)
