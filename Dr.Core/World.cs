@@ -20,8 +20,8 @@ public class World
         if (_freeIds.Count == 0)
         {
             id = _nextEntityId++;
-            _generations.Add(0);
-            generation = 0;
+            _generations.Add(1);
+            generation = 1;
         }
         else
         {

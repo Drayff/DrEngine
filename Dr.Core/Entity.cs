@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Dr.Core.Core;
+namespace Dr.Core;
 
 public readonly struct Entity(int id, int generation) : IEquatable<Entity>
 {
