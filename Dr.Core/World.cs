@@ -8,6 +8,7 @@ public class World
     private readonly Dictionary<Type, IComponentPool> _componentPools = new();
     private readonly Queue<int> _freeIds = new();
     private readonly List<int> _generations = [];
+    private readonly List<bool> _isAlive = [];
 
     private readonly List<ISystem> _systems = [];
     private int _nextEntityId;
@@ -21,12 +22,14 @@ public class World
         {
             id = _nextEntityId++;
             _generations.Add(1);
+            _isAlive.Add(true);
             generation = 1;
         }
         else
         {
             id = _freeIds.Dequeue();
             generation = _generations[id];
+            _isAlive[id] = true;
         }
 
         return new Entity(id, generation);
@@ -40,13 +43,15 @@ public class World
 
         _generations[entity.Id]++;
         _freeIds.Enqueue(entity.Id);
+        _isAlive[entity.Id] = false;
     }
 
     public bool IsAlive(Entity entity)
     {
         return entity.Id >= 0 &&
                entity.Id < _nextEntityId &&
-               entity.Generation == _generations[entity.Id];
+               entity.Generation == _generations[entity.Id] &&
+               _isAlive[entity.Id]; 
     }
 
     // Components control functions
